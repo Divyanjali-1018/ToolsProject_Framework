@@ -15,9 +15,9 @@ public class FindingHammerTest {
 	
 	@Test
 	public void findExpensiveHammer() {
-		
+		String browser=System.getProperty("browser");
 		WebDriverUtility wu=new WebDriverUtility();
-		driver=wu.launchBrowser("Chrome");
+		driver=wu.launchBrowser(browser);
 		driver.get("https://practicesoftwaretesting.com/");
 		wu.maximizeScreen(driver);
 		wu.implicitlyWait(driver);

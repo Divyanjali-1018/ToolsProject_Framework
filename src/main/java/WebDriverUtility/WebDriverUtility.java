@@ -25,24 +25,30 @@ public class WebDriverUtility {
 		}
 		return driver;
 	}
+	
 	public void maximizeScreen(WebDriver driver) {
 		driver.manage().window().maximize();
 	}
+	
 	public void implicitlyWait(WebDriver driver) {
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 	}
+	
 	public void explicitlyWaitForVisibilityOfElement(WebDriver driver,WebElement ele) {
 		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(20));
 		wait.until(ExpectedConditions.visibilityOf(ele));	
 	}
+	
 	public void explicitlyWaitForPresenceOfElement(WebDriver driver, WebElement ele) {
 		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(20)) ;
 		wait.until(ExpectedConditions.presenceOfElementLocated((By) ele));
 	}
+	
 	public void explicitlyWaitForClickabilityOfElement(WebDriver driver,WebElement ele) {
 		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(20));
 		wait.until(ExpectedConditions.elementToBeClickable(ele));
 	}
+	
 	public void explicitlyWaitForInvisibilityOfElement(WebDriver driver,WebElement ele) {
 		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(25));
 		wait.until(ExpectedConditions.invisibilityOf(ele));	

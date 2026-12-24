@@ -1,4 +1,5 @@
 package PracticeTests;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
@@ -35,7 +36,9 @@ public class FindingHammerTest {
 		wu.explicitlyWaitForVisibilityOfElement(driver, hp.getCheckboxHammer());
 		hp.getCheckboxHammer().click();
 		
+//		wu.explicitlyWaitForPresenceOfElement(driver, driver.findElement(By.cssSelector("[data-test='filter_completed']")));
 		WebElement price=hp.getPriceDropdown();
+		wu.explicitlyWaitForClickabilityOfElement(driver, price);
 		Select sel=new Select(price);
 		sel.selectByValue("price,desc");
 		

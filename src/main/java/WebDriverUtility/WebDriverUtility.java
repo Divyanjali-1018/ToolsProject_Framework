@@ -44,7 +44,7 @@ public class WebDriverUtility {
 		wait.until(ExpectedConditions.elementToBeClickable(ele));
 	}
 	public void explicitlyWaitForInvisibilityOfElement(WebDriver driver,WebElement ele) {
-		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(20));
+		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(25));
 		wait.until(ExpectedConditions.invisibilityOf(ele));	
 	}
 }

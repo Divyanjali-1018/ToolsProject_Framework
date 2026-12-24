@@ -4,6 +4,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 //import org.testng.annotations.AfterMethod;
 //import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -15,22 +17,25 @@ import WebDriverUtility.WebDriverUtility;
 
 public class FindingHammerTest {
 	WebDriver driver;
-//	@BeforeMethod
-//	public void launch() {
-//		String browser=System.getProperty("browser");
-//		WebDriverUtility wu=new WebDriverUtility();
-//		driver=wu.launchBrowser(browser);
-//		driver.get("https://practicesoftwaretesting.com/");
-//	}
-	
-	@Test
-	public void findExpensiveHammer() {
-		String browser=System.getProperty("browser");
+	@BeforeMethod(alwaysRun = true)
+	public void launch() {
+		String browser = System.getProperty("browser", "chrome"); // default if -Dbrowser isn't passed
 		WebDriverUtility wu=new WebDriverUtility();
-		driver=wu.launchBrowser(browser);
+		wu = new WebDriverUtility();
+		driver = wu.launchBrowser(browser);
 		driver.get("https://practicesoftwaretesting.com/");
 		wu.maximizeScreen(driver);
 		wu.implicitlyWait(driver);
+	}
+	
+	@Test
+	public void findExpensiveHammer() {
+//		String browser=System.getProperty("browser");
+		WebDriverUtility wu=new WebDriverUtility();
+//		driver=wu.launchBrowser(browser);
+//		driver.get("https://practicesoftwaretesting.com/");
+//		wu.maximizeScreen(driver);
+//		wu.implicitlyWait(driver);
 	
 		HomePage hp=new HomePage(driver);
 		wu.explicitlyWaitForVisibilityOfElement(driver, hp.getCheckboxHammer());
@@ -72,13 +77,15 @@ public class FindingHammerTest {
 		Assert.assertEquals(totalPriceInt, priceInt*2,"the total not equals price × 2");
 		System.out.println("Product price = "+ProdPrice);
 		System.out.println("Total price = "+TotalPrice);
-		
-		driver.quit();
+//		
+//		driver.quit();
 	}
 	
-//	@AfterMethod
-//	public void closeBrowser() {
-//		driver.quit();
-//	}
+	@AfterMethod(alwaysRun = true)
+	public void closeBrowser() {
+		if (driver != null) {
+			driver.quit();
+		}
+	}
 
 }

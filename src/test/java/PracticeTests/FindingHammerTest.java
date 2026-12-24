@@ -53,7 +53,7 @@ public class FindingHammerTest {
 		pp.ClickOnIncreaseQuantityBtn();
 		pp.ClickOnAddToCartBtn();
 		
-//		wu.explicitlyWaitForInvisibilityOfElement(driver, driver.findElement(By.xpath("//div[@class='ng-tns-c969959638-0 toast-message ng-star-inserted']")));
+		wu.explicitlyWaitForInvisibilityOfElement(driver, driver.findElement(By.xpath("//div[@class='ng-tns-c969959638-0 toast-message ng-star-inserted']")));
 		wu.explicitlyWaitForClickabilityOfElement(driver, pp.getCartBtn());
 		pp.ClickOnCartBtn();
 		CartPage cp=new CartPage(driver);

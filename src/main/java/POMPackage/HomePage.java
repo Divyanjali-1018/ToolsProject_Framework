@@ -26,6 +26,17 @@ public class HomePage {
 	@FindBy(xpath="//div[@data-test='sorting_completed']//a[@class='card'][1]")
 	private WebElement FirstProd;
 	
+//	@FindBy(xpath="//button[@class='bug-hunting-btn']")
+//	private WebElement bugHuntingBtn;
+//	
+//	public WebElement getbugHuntingBtn() {
+//		return bugHuntingBtn;
+//	}
+//	
+//	public void clickBugHuntingButton() {
+//		bugHuntingBtn.click();
+//	}
+//	
 	public WebElement getCheckboxHammer() {
 		return checkboxHammer;
 	}

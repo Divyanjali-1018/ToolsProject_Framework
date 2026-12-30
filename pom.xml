@@ -4,7 +4,6 @@
   <artifactId>Tasks_Automation</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   
-  
 	<profiles>
 		<profile>
 			<id>top5</id>
@@ -42,7 +41,6 @@
 		</profile>
 	</profiles>
 
-  
   <dependencies>
 		<dependency>
 			<groupId>com.aventstack</groupId>

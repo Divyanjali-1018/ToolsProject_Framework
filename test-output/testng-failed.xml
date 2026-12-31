@@ -3,13 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="PracticeTests.bugHuntingTest">
+      <class name="practiceTests.WikipediaExplorerTest">
         <methods>
-          <include name="closeBrowser"/>
-          <include name="findingMostExpensiveHammer"/>
-          <include name="launch"/>
+          <include name="searchBengaluruAndVerify"/>
         </methods>
-      </class> <!-- PracticeTests.bugHuntingTest -->
+      </class> <!-- practiceTests.WikipediaExplorerTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
